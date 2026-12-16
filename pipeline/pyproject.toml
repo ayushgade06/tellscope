@@ -1,0 +1,25 @@
+[project]
+name = "tells-pipeline"
+version = "1.0.0"
+description = "Tellscope offline pipeline: GRID LoL feeds -> per-game facts -> static artifacts"
+requires-python = ">=3.14"
+dependencies = ["orjson", "duckdb", "numpy"]
+
+[project.scripts]
+tells = "tells_pipeline.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tells_pipeline"]
+
+[tool.pytest.ini_options]
+markers = ["data: needs the local GRID data clone (STL_DATA_DIR)"]
+
+[tool.ruff]
+line-length = 110

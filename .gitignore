@@ -1,0 +1,33 @@
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.ndjson
+*.parquet
+*.sqlite
+*.duckdb
+*.duckdb.wal
+# Extracts / caches / artifacts built from the data
+pipeline/.cache/
+web/public/data/
+web/dist/
+web/test-results/
+web/playwright-report/
+# Python / Node
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+node_modules/
+# Secrets
+.env
+.env.*
+!.env.example
+# IDE (shared .idea config is committed; personal files are not)
+.idea/workspace.xml
+.idea/dataSources.local.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.vercel/
+web/coverage/

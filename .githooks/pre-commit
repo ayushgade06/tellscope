@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks GRID data and anything derived from it (license: never commit the data).
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -Ei '\.(zst|jsonl|ndjson|parquet|sqlite|duckdb)$|stl-hackathon-2026-grid-starter|public/data/|\.cache/')
+if [ -n "$bad" ]; then
+  echo "pre-commit: refusing to commit GRID data or derived files:" >&2
+  echo "$bad" >&2
+  exit 1
+fi

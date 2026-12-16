@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Film Room: a coach's film room at night. Slate board, chalk marks, broadcast numerals. */
+@theme {
+  --color-slate: #0b1220;
+  --color-surface: #111a2e;
+  --color-raised: #16213a;
+  --color-line: #1e2b45;
+  --color-line-strong: #2b3b5c;
+  --color-ink: #e7eef8;
+  --color-muted: #93a4be;
+  --color-faint: #64758f;
+  --color-blue-side: #3da5ff;
+  --color-red-side: #ff9f43;
+  --color-chalk: #f5d547;
+  --color-good: #4ade80;
+  --color-bad: #f87171;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-slate text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.45;
+    font-feature-settings: "tnum" 1;
+  }
+  h1, h2, h3 { @apply font-display; letter-spacing: 0.01em; }
+  :focus-visible { outline: 2px solid var(--color-chalk); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: color-mix(in srgb, var(--color-chalk) 40%, transparent); }
+}
+
+@layer components {
+  /* The board texture: faint chalk dust on slate, used on the map and the app background only. */
+  .slate-dust {
+    background-image:
+      radial-gradient(1200px 600px at 70% -10%, color-mix(in srgb, var(--color-surface) 70%, transparent), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .num { @apply font-display tabular-nums; }
+  .rule { @apply border-line; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+}

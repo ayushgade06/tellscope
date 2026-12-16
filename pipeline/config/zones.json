@@ -1,0 +1,59 @@
+{
+  "_comment": "Hand-authored, normalized [0,1] map geometry (blue base bottom-left, y up). Contains no GRID data. Calibrated against the all-player density render (tells density).",
+  "laneHalfWidth": 0.065,
+  "baseRadius": 0.2,
+  "riverHalfWidth": 0.055,
+  "lanes": {
+    "top": [
+      [
+        0.07,
+        0.2
+      ],
+      [
+        0.07,
+        0.93
+      ],
+      [
+        0.8,
+        0.93
+      ]
+    ],
+    "mid": [
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.8,
+        0.8
+      ]
+    ],
+    "bot": [
+      [
+        0.2,
+        0.07
+      ],
+      [
+        0.93,
+        0.07
+      ],
+      [
+        0.93,
+        0.8
+      ]
+    ]
+  },
+  "pits": {
+    "drake": [
+      0.664,
+      0.334
+    ],
+    "baron": [
+      0.307,
+      0.676
+    ]
+  },
+  "pitRadius": 0.11,
+  "_pits": "Pit centers = league-wide median killer position for drakes and grubs/baron (aggregate calibration).",
+  "gankLaneDist": 0.1
+}

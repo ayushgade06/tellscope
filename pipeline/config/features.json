@@ -1,0 +1,36 @@
+{
+  "_comment": "Plan-signature thresholds (seconds, normalized map units). Committed config, no data.",
+  "lvl1InvadeWindow": [
+    40,
+    85
+  ],
+  "lvl1ShapeWindow": [
+    60,
+    85
+  ],
+  "lvl1MinPlayers": 3,
+  "jgStartWindow": [
+    90,
+    130
+  ],
+  "jgPathWindow": [
+    90,
+    270
+  ],
+  "jgPathEvery": 15,
+  "gankWindow": [
+    150,
+    420
+  ],
+  "gankRadius": 0.12,
+  "gankConsecutive": 2,
+  "gankKillWindow": 20,
+  "laneSwapWindow": [
+    90,
+    240
+  ],
+  "presenceLookback": 30,
+  "grubSetWindow": 150,
+  "kpCutoff": 600,
+  "trailEnd": 360
+}
