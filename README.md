@@ -4,8 +4,9 @@
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon 2026, **Category 2: Scouting Report (League of Legends)**.
 
-- Live demo: `TODO: add the Vercel URL after deploying (see "Deploy")`
+- Live demo: https://tellscope.vercel.app
 - Video: `TODO: add the YouTube link`
+- Code: https://github.com/ayushgade06/tellscope
 - Methodology: [METHODOLOGY.md](METHODOLOGY.md) · AI workflow story: [AI_SHOWCASE.md](AI_SHOWCASE.md)
 
 <!-- TODO (entrant): add a hero GIF of the Series Board Lock-In at docs/evidence/hero.gif -->
@@ -99,7 +100,7 @@ cd pipeline && uv run pytest -m data          # invariants on your local real bu
 The data is gitignored, so the site is built locally and uploaded as static files:
 
 ```bash
-cd web && npm run build && npx vercel deploy dist --prod
+cd web && npm run build && cp vercel.json dist/ && npx vercel deploy dist --prod --project tellscope
 WEB_URL=https://your-url npx tsx scripts/smoke.ts
 ```
 

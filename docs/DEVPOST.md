@@ -34,6 +34,8 @@ More leagues as GRID adds them; patch-aware meta; a VALORANT port of the evidenc
 See METHODOLOGY.md. Q1, repeat patterns: Tells and Draft tabs (first-rotation bans, early picks, first-pick role, Game 1 spends) with `k/n` and league rates. Q2, Fearless Game 3–5 shifts: Fearless tab (comfort / never-played / meta share and early bans per game number, pool runway) and the Series Board (burns, runway, predictions that respect burns).
 
 ## Testing instructions
-Open the demo → Cloud9 Kia vs LYON → Open the dossier → click a `k/n` chip → Replay. Then Series Board → load "Oct 4, 2026 vs Cloud9 Kia" or start a Bo5 → type a champion and press Enter → lock LYON's jungler and watch the Plan Read and map update. Local run: see README.
+Open https://tellscope.vercel.app → Cloud9 Kia vs LYON → Open the dossier → click a `k/n` chip → Replay. Then Series Board → load "Oct 4, 2026 vs Cloud9 Kia" or start a Bo5 → type a champion and press Enter → lock LYON's jungler and watch the Plan Read and map update. Local run: see README.
+
+**Links:** demo https://tellscope.vercel.app · code https://github.com/ayushgade06/tellscope · video TODO
 
 **Built with:** Python, DuckDB, numpy, TypeScript, React, Vite, Tailwind CSS, Radix UI, Motion, Playwright, Vitest, GRID, Riot Data Dragon. *TODO: JetBrains tools actually used.*

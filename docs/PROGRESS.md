@@ -22,3 +22,7 @@
 
 ### Left for the entrant
 See the final report: deploy, video, JetBrains tools table and screenshots, Devpost form, tag `v1.0-submission`.
+
+## 2026-12-16: deployed
+
+Production: https://tellscope.vercel.app (Vercel, static build of `web/dist` uploaded with `vercel deploy dist --prod`). `scripts/smoke.ts` passes against production; the judge path (dossier, evidence drawer, replay, series board with `/` search and lock-in, Plan Read) was checked in Chrome on the live site. Code: https://github.com/ayushgade06/tellscope.
