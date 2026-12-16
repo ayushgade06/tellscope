@@ -8,7 +8,7 @@ Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon 2026, **Category 2:
 - Video: `TODO: add the YouTube link`
 - Methodology: [METHODOLOGY.md](METHODOLOGY.md) · AI workflow story: [AI_SHOWCASE.md](AI_SHOWCASE.md)
 
-![Tellscope](docs/evidence/hero.png)
+<!-- TODO (entrant): add a hero GIF of the Series Board Lock-In at docs/evidence/hero.gif -->
 
 ## What it does
 
