@@ -39,3 +39,6 @@ Open https://tellscope.vercel.app → Cloud9 Kia vs LYON → Open the dossier �
 **Links:** demo https://tellscope.vercel.app · code https://github.com/ayushgade06/tellscope · video TODO
 
 **Built with:** Python, DuckDB, numpy, TypeScript, React, Vite, Tailwind CSS, Radix UI, Motion, Playwright, Vitest, GRID, Riot Data Dragon. *TODO: JetBrains tools actually used.*
+
+## Gallery (captured from production with `web/scripts/gallery.ts`, kept outside the repo)
+Upload in this order: `07-plan-read` (Lock-In), `02-dossier-tells`, `03-dossier-fearless`, `05-replay`, `08-prep-sheet`, then `01-matchup`, `06-series-board`, `04-evidence`, `09-method-backtest`, `10-self-scout`. Regenerate with `cd web && WEB_URL=https://tellscope.vercel.app npx tsx scripts/gallery.ts`.
