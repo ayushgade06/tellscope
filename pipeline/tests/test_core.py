@@ -1,10 +1,12 @@
 """Pipeline unit tests on hand-written synthetic inputs (no GRID data)."""
 
 import numpy as np
+import pytest
 
 from tells_pipeline import archetypes as arch
 from tells_pipeline import features as feat
 from tells_pipeline import geometry as geo
+from tells_pipeline import roles
 from tells_pipeline.replay import GameClock, replay_series
 
 
@@ -172,3 +174,16 @@ def test_kmeans_is_deterministic_and_finds_blobs():
     for i in range(3):
         assert len(set(labels[i * 10 : (i + 1) * 10])) == 1
     assert len(set(labels)) == 3
+
+
+def test_kmeans_handles_identical_points():
+    lab, centroids = arch.kmeans(np.ones((4, 5)))
+    assert len(lab) == 4 and np.allclose(centroids, 1)
+
+
+def test_assign_game_rejects_a_six_player_team():
+    occ = {"jungle": 0.1, "top": 0.2, "mid": 0.3, "bot": 0.4}
+    players = [{"player_id": str(i), "occ": occ, "gold": i} for i in range(6)]
+    with pytest.raises(ValueError, match="got 6"):
+        roles.assign_game(players)
+    assert len(roles.assign_game(players[:5])) == 5

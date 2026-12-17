@@ -37,7 +37,8 @@ def kmeans(x: np.ndarray, k=3, seed=7, restarts=50, iters=100):
         c = [x[rng.integers(len(x))]]
         for _ in range(1, k):  # k-means++ init
             d = np.min([((x - ci) ** 2).sum(1) for ci in c], axis=0)
-            c.append(x[rng.choice(len(x), p=d / d.sum())])
+            total = d.sum()  # 0 when every point already sits on a centroid
+            c.append(x[rng.choice(len(x), p=d / total if total else None)])
         c = np.array(c)
         for _ in range(iters):
             lab = np.argmin(((x[:, None] - c[None]) ** 2).sum(-1), axis=1)

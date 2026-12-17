@@ -14,7 +14,7 @@ WIN = (90 // geo.STEP, 480 // geo.STEP)
 JUNGLE = {"JT", "JB", "XT", "XB", "RT", "RB"}
 
 
-def occupancy(track_own: list[tuple[float, float, bool]]) -> dict[str, float]:
+def occupancy(track_own: list[tuple[float | None, float | None, bool]]) -> dict[str, float]:
     """Fraction of real (non-gap) samples per lane/jungle in the role window. track_own is own-perspective."""
     c = Counter()
     n = 0
@@ -37,6 +37,8 @@ def occupancy(track_own: list[tuple[float, float, bool]]) -> dict[str, float]:
 def assign_game(players: list[dict]) -> dict[str, tuple[str, float]]:
     """players: [{player_id, occ: occupancy dict, gold: number|None}] (5 of one team).
     Returns {player_id: (role, confidence)}."""
+    if not 1 <= len(players) <= len(ROLES):
+        raise ValueError(f"expected 1 to {len(ROLES)} players, got {len(players)}")
     golds = [p["gold"] or 0 for p in players]
     lo, hi = min(golds), max(golds)
     g = {p["player_id"]: ((p["gold"] or 0) - lo) / (hi - lo) if hi > lo else 0.5 for p in players}
@@ -51,7 +53,7 @@ def assign_game(players: list[dict]) -> dict[str, tuple[str, float]]:
             "SUP": o["bot"] + 0.35 * (1 - g[p["player_id"]]),
         }[role]
 
-    best, best_score = None, -1.0
+    best, best_score = ROLES, -1.0
     for perm in itertools.permutations(ROLES, len(players)):
         s = sum(fit(p, r) for p, r in zip(players, perm))
         if s > best_score:

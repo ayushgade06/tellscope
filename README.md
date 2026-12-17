@@ -5,7 +5,7 @@
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon 2026, **Category 2: Scouting Report (League of Legends)**.
 
 - Live demo: https://tellscope.vercel.app
-- Video: `TODO: add the YouTube link`
+- Video: https://youtu.be/-h7-UUgiMn4
 - Code: https://github.com/ayushgade06/tellscope
 - Methodology: [METHODOLOGY.md](METHODOLOGY.md) · AI workflow story: [AI_SHOWCASE.md](AI_SHOWCASE.md)
 
@@ -106,14 +106,11 @@ WEB_URL=https://your-url npx tsx scripts/smoke.ts
 
 ## Built with JetBrains
 
-> TODO (entrant): fill this table with what you actually used. Only list real usage; add a screenshot for each row in `docs/evidence/`.
-
 | Tool | What it did in this project |
 |---|---|
-| WebStorm | `TODO` |
-| PyCharm | `TODO` |
-| DataGrip | `TODO` (e.g. inspecting `pipeline/.cache/tells.duckdb`) |
-| JetBrains Air / Junie | `TODO` |
+| PyCharm 2026.3.1 | Its inspections, run from the command line on `pipeline/`, flagged a `None` result in role assignment that crashed on a team of six. Following up on that report also exposed a k-means crash on identical points. Both are fixed, with tests in `pipeline/tests/test_core.py`. |
+
+PyCharm was used late in the build, for code review. The core was built with Claude Code; see [AI_SHOWCASE.md](AI_SHOWCASE.md).
 
 Agent instructions for any tool live in [AGENTS.md](AGENTS.md), [.junie/AGENTS.md](.junie/AGENTS.md) and the [grid-data-rules skill](.agents/skills/grid-data-rules/SKILL.md).
 

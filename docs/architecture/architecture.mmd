@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph S1["1 · OFFICIAL DATA"]
+    direction LR
+    GRID[("GRID event feeds<br/>1,741 pro games")]:::src ~~~ DD["Riot Data Dragon<br/>champion names and portraits"]:::src
+  end
+  subgraph S2["2 · PYTHON PIPELINE, OFFLINE"]
+    direction LR
+    R["<b>Replay</b><br/>rebuild state, clock, rollbacks"]:::pipe --> D[("<b>DuckDB</b><br/>series, drafts, positions")]:::pipe
+    D --> F["<b>Features</b><br/>roles, 20 early-game facts, jungler styles"]:::pipe
+    F --> X["<b>Export</b><br/>per-game facts, no statistics"]:::pipe
+  end
+  subgraph S3["3 · TYPESCRIPT ENGINE, IN THE BROWSER"]
+    direction LR
+    T["<b>Tells</b><br/>k of n games vs the league"]:::eng ~~~ RU["<b>Fearless rules</b><br/>burned champions, pool left"]:::eng
+    RU --> P["<b>Next pick or ban</b><br/>player, team, meta, role"]:::eng
+    P ~~~ PR["<b>Plan Read</b><br/>jungler, style, team, league"]:::eng
+  end
+  subgraph S4["4 · WHAT THE COACH SEES"]
+    direction LR
+    DO["<b>Dossier</b><br/>opponent habits"]:::ui ~~~ SB["<b>Series Board</b><br/>live Fearless draft"]:::ui
+    SB --> EV["<b>Evidence</b><br/>source games and 2D replay"]:::key
+    EV ~~~ PS["<b>Prep Sheet, Self-Scout</b><br/>print it, or scout yourself"]:::ui
+  end
+  S1 -->|"raw events"| S2
+  S2 -->|"static JSON"| S3
+  S3 -->|"every rate keeps its n and its games"| S4
+  classDef src fill:#16213a,stroke:#93a4be,color:#e7eef8
+  classDef pipe fill:#10304d,stroke:#3da5ff,color:#e7eef8
+  classDef eng fill:#3a2a17,stroke:#ff9f43,color:#e7eef8
+  classDef ui fill:#16213a,stroke:#f5d547,color:#e7eef8
+  classDef key fill:#f5d547,stroke:#f5d547,color:#0b1220

@@ -1,13 +1,13 @@
 # AI-powered workflow
 
-How Tellscope was built with coding agents. **Only real events are listed.** Sections marked *TODO (entrant)* are for the JetBrains IDE work the entrant does after this build (Air sessions, Junie, DataGrip); fill them with what actually happens, with screenshots in `docs/evidence/`.
+How Tellscope was built with coding agents. **Only real events are listed.**
 
 ## 1. Setup
 
 - **Agent used for the core build:** Claude Code (Claude Opus), run from a terminal in the project folder, working from the written spec `HACKATHON_PROJECT_PLAN.md`.
 - **Project instructions:** [AGENTS.md](AGENTS.md) (read by Junie, Air and other ACP agents), [.junie/AGENTS.md](.junie/AGENTS.md), and the [grid-data-rules skill](.agents/skills/grid-data-rules/SKILL.md).
 - **Guardrails:** pre-commit hook rejecting data paths, `scripts/check-no-data.sh` in CI, synthetic-only test fixtures.
-- *TODO (entrant):* IDE versions, Air in IDE, Junie mode used, IDE MCP server, AI data-sharing opt-outs.
+- **JetBrains:** PyCharm 2026.3.1. Claude Code ran its command-line inspector (`inspect.bat`) on `pipeline/`. The shared project config is in `pipeline/.idea/`.
 
 ## 2. Workflow pattern
 
@@ -29,14 +29,13 @@ How Tellscope was built with coding agents. **Only real events are listed.** Sec
 
 **(e) Looking at the map, not the numbers.** The chalk "typical path" zigzagged back to base. Checking 94 trails ruled out a feed glitch; the zigzags were interpolation across sparse samples before 1:15. Ghost paths now start at 1:15, and the captions say so.
 
-*TODO (entrant):* add stories from JetBrains Air parallel sessions, Junie Plan mode, DataGrip on `pipeline/.cache/tells.duckdb`, or the IDE profiler, as they happen.
+**(f) PyCharm found a crash that the tests and linter had missed.** After the core build, Claude Code ran PyCharm's inspections on the pipeline. Most reports were type noise from loosely typed event data, but one was real: `roles.assign_game` could end with no assignment and then loop over `None`. A six-player input reproduced the crash. The pipeline already skips such teams, so no published number was affected, but the function now fails with a clear error. Checking another report in `archetypes.kmeans` led to a second crash, on identical points. Both have tests, and a second PyCharm run no longer reports the `None` problem.
 
 ## 4. Metrics
 
-- Tests: 39 engine unit tests, 12 pipeline unit tests, 3 real-data invariant tests, 9 e2e tests.
+- Tests: 39 engine unit tests, 14 pipeline unit tests, 3 real-data invariant tests, 9 e2e tests.
 - Bugs found by running the product (browser or e2e) and fixed: 6 (listed in `docs/PROGRESS.md`); the format and series-race fixes have regression tests.
 - Anthropic API spend for product features: $0 (no LLM feature shipped).
-- *TODO (entrant):* agent sessions, commits from agent sessions, time saved (label estimates as estimates).
 
 ## 5. What did not work
 
